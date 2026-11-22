@@ -1,0 +1,36 @@
+version: "1.0"
+
+metadata:
+  - type: template
+    spec:
+        name: quarkus-api
+        description: Microservice java 21 com quarkus 3 e postgresql
+        repositoryUrl: https://github.com/gnuvinicius/quarkus-api
+
+  - type: template
+    spec:
+        name: react-app
+        description: React app com vite e tailwind
+        repositoryUrl: https://github.com/gnuvinicius/react-app
+
+  - type: project
+    spec:
+      name: Mecaniza
+      description: projeto para gestão de oficina de motocicletas
+      repositoryUrl: https://github.com/gnuvinicius/Mecaniza
+      template: quarkus-api
+
+#  - type: environment
+#    spec:
+#      name: mecaniza-dev
+#      project: Mecaniza
+#      awsRegion:
+#      awsAccountId:
+#
+#  - type: resource
+#    spec:
+#      name: mecaniza-api
+#      type: ECS
+#      environment: mecaniza-dev
+#      config:
+#        instanceClass:
