@@ -5,7 +5,7 @@ package garage.manifest;
 option java_multiple_files = true;
 option java_outer_classname = "ManifestProto";
 option java_package = "io.garage.manifest.grpc";
-option go_package = "github.com/gnuvinicius/idp/cli/proto/manifest";
+option go_package = "github.com/gnuvinicius/forge/cli/gen;gen";
 
 service ManifestService {
   rpc ApplyManifest (ManifestRequest) returns (ApplyManifestResponse);
