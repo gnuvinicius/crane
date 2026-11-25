@@ -298,7 +298,7 @@ const file_auth_proto_rawDesc = "" +
 	"\n" +
 	"CreateUser\x12\x1e.garage.auth.CreateUserRequest\x1a\x1f.garage.auth.CreateUserResponse\x12>\n" +
 	"\x05Login\x12\x19.garage.auth.LoginRequest\x1a\x1a.garage.auth.LoginResponseBL\n" +
-	"\x13io.garage.auth.grpcB\tAuthProtoP\x01Z(github.com/gnuvinicius/forge/cli/gen;genb\x06proto3"
+	"\x13io.garage.auth.grpcB\tAuthProtoP\x01Z(github.com/gnuvinicius/crane/cli/gen;genb\x06proto3"
 
 var (
 	file_auth_proto_rawDescOnce sync.Once

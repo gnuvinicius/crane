@@ -768,7 +768,7 @@ const file_catalog_proto_rawDesc = "" +
 	"GetProject\x12!.garage.catalog.GetProjectRequest\x1a\x1f.garage.catalog.ProjectResponse\x12Y\n" +
 	"\fListProjects\x12#.garage.catalog.ListProjectsRequest\x1a$.garage.catalog.ListProjectsResponse\x12\\\n" +
 	"\rDeleteProject\x12$.garage.catalog.DeleteProjectRequest\x1a%.garage.catalog.DeleteProjectResponseBR\n" +
-	"\x16io.garage.catalog.grpcB\fCatalogProtoP\x01Z(github.com/gnuvinicius/forge/cli/gen;genb\x06proto3"
+	"\x16io.garage.catalog.grpcB\fCatalogProtoP\x01Z(github.com/gnuvinicius/crane/cli/gen;genb\x06proto3"
 
 var (
 	file_catalog_proto_rawDescOnce sync.Once

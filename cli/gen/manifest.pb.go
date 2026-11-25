@@ -240,7 +240,7 @@ const file_manifest_proto_rawDesc = "" +
 	"\x0fManifestService\x12Y\n" +
 	"\rApplyManifest\x12 .garage.manifest.ManifestRequest\x1a&.garage.manifest.ApplyManifestResponse\x12_\n" +
 	"\x10ValidateManifest\x12 .garage.manifest.ManifestRequest\x1a).garage.manifest.ValidateManifestResponseBT\n" +
-	"\x17io.garage.manifest.grpcB\rManifestProtoP\x01Z(github.com/gnuvinicius/forge/cli/gen;genb\x06proto3"
+	"\x17io.garage.manifest.grpcB\rManifestProtoP\x01Z(github.com/gnuvinicius/crane/cli/gen;genb\x06proto3"
 
 var (
 	file_manifest_proto_rawDescOnce sync.Once

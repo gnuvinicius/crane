@@ -16,7 +16,7 @@ public class GrpcMessage {
         }
         if (t instanceof DomainException de) {
             log.warn("{}: {}", "domain exception:", de.getMessage());
-            return Status.ALREADY_EXISTS
+            return Status.INTERNAL
                     .withDescription(de.getMessage())
                     .asRuntimeException();
         }
