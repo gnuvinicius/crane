@@ -3,6 +3,8 @@ package io.garage.infra.entity;
 import io.garage.orchestration.entity.ProvisioningTask;
 import io.quarkus.hibernate.orm.panache.PanacheEntity;
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 /**
  * Representa uma unidade de infraestrutura gerenciada pelo IDP dentro de um {@link Environment}.
@@ -36,6 +38,7 @@ public class InfrastructureResource extends PanacheEntity {
      * Tipo do recurso cloud gerenciado (ex.: RDS, S3, ECS, EC2).
      */
     @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     @Column(nullable = false)
     public ResourceTypeEnum type;
 
@@ -61,4 +64,7 @@ public class InfrastructureResource extends PanacheEntity {
     @Column(columnDefinition = "TEXT")
     public String outputsJson;
 
+    public static InfrastructureResource findByName(String name) {
+        return find("name", name).firstResult();
+    }
 }

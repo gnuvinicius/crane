@@ -3,6 +3,7 @@ package io.garage.infra.entity;
 import java.time.Instant;
 
 import io.garage.catalog.entity.Project;
+import io.garage.exceptions.DomainException;
 import io.quarkus.hibernate.orm.panache.PanacheEntity;
 import jakarta.persistence.*;
 
@@ -36,4 +37,13 @@ public class Environment extends PanacheEntity {
     public String awsAccountId;
 
     public Instant createdAt = Instant.now();
+
+    public static Environment findByName(String name) {
+        return find("name", name).firstResult();
+    }
+
+    public static Environment findByNameRequired(String environment) {
+        return Environment.<Environment>find("name", environment).firstResultOptional()
+                .orElseThrow(() -> new DomainException("Environment is required"));
+    }
 }

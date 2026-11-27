@@ -42,6 +42,8 @@ public interface Spec {
         return switch (type) {
             case "project" -> ProjectSpec.class;
             case "template" -> TemplateSpec.class;
+            case "environment" -> EnvironmentSpec.class;
+            case "resource" -> InfrastructureResourceSpec.class;
             default -> throw Status.INVALID_ARGUMENT
                     .withDescription("Unknow metadata type: " + type)
                     .asRuntimeException();

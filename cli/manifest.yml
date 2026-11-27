@@ -20,17 +20,26 @@ metadata:
       repositoryUrl: https://github.com/gnuvinicius/Mecaniza
       template: quarkus-api
 
-#  - type: environment
-#    spec:
-#      name: mecaniza-dev
-#      project: Mecaniza
-#      awsRegion:
-#      awsAccountId:
-#
-#  - type: resource
-#    spec:
-#      name: mecaniza-api
-#      type: ECS
-#      environment: mecaniza-dev
-#      config:
-#        instanceClass:
+  - type: environment
+    spec:
+      name: mecaniza-dev
+      project: Mecaniza
+      awsRegion: us-east-1
+      awsAccountId: 260761541415
+
+  - type: resource
+    spec:
+      name: mecanizadb-dev
+      type: RDS
+      environment: mecaniza-dev
+      configuration:
+        instanceClass: db.t4g.micro
+        storageGb: 20
+        engine: postgres
+        multiAz: false
+        backupRetentionDays: 7
+        allowedCidrs:
+          - 10.0.1.0/24
+          - 10.0.2.0/24
+        tags:
+          costCenter: fin-01

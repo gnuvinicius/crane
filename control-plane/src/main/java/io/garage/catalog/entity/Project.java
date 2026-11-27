@@ -3,6 +3,7 @@ package io.garage.catalog.entity;
 import java.time.Instant;
 
 import io.garage.auth.User;
+import io.garage.exceptions.DomainException;
 import io.grpc.Status;
 import io.quarkus.hibernate.orm.panache.PanacheEntity;
 import jakarta.persistence.*;
@@ -65,6 +66,11 @@ public class Project extends PanacheEntity {
 
     public static Project findByName(String name) {
         return find("name", name).firstResult();
+    }
+
+    public static Project findByNameRequired(String name) {
+        return Project.<Project>find("name", name).firstResultOptional()
+                .orElseThrow(() -> new DomainException("project is required"));
     }
 
     @PreUpdate
