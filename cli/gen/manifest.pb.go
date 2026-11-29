@@ -23,7 +23,7 @@ const (
 
 type ApplyResultResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Type          string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
+	Kind          string                 `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	Status        string                 `protobuf:"bytes,3,opt,name=status,proto3" json:"status,omitempty"`
 	Message       string                 `protobuf:"bytes,4,opt,name=message,proto3" json:"message,omitempty"`
@@ -61,9 +61,9 @@ func (*ApplyResultResponse) Descriptor() ([]byte, []int) {
 	return file_manifest_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *ApplyResultResponse) GetType() string {
+func (x *ApplyResultResponse) GetKind() string {
 	if x != nil {
-		return x.Type
+		return x.Kind
 	}
 	return ""
 }
@@ -135,7 +135,7 @@ func (x *ManifestRequest) GetYamlContent() []byte {
 
 type ApplyManifestResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Results       []*ApplyResultResponse `protobuf:"bytes,1,rep,name=results,proto3" json:"results,omitempty"`
+	TaskId        string                 `protobuf:"bytes,1,opt,name=taskId,proto3" json:"taskId,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -170,11 +170,11 @@ func (*ApplyManifestResponse) Descriptor() ([]byte, []int) {
 	return file_manifest_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *ApplyManifestResponse) GetResults() []*ApplyResultResponse {
+func (x *ApplyManifestResponse) GetTaskId() string {
 	if x != nil {
-		return x.Results
+		return x.TaskId
 	}
-	return nil
+	return ""
 }
 
 type ValidateManifestResponse struct {
@@ -227,14 +227,14 @@ const file_manifest_proto_rawDesc = "" +
 	"\n" +
 	"\x0emanifest.proto\x12\x0fgarage.manifest\"o\n" +
 	"\x13ApplyResultResponse\x12\x12\n" +
-	"\x04type\x18\x01 \x01(\tR\x04type\x12\x12\n" +
+	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x16\n" +
 	"\x06status\x18\x03 \x01(\tR\x06status\x12\x18\n" +
 	"\amessage\x18\x04 \x01(\tR\amessage\"4\n" +
 	"\x0fManifestRequest\x12!\n" +
-	"\fyaml_content\x18\x01 \x01(\fR\vyamlContent\"W\n" +
-	"\x15ApplyManifestResponse\x12>\n" +
-	"\aresults\x18\x01 \x03(\v2$.garage.manifest.ApplyResultResponseR\aresults\"2\n" +
+	"\fyaml_content\x18\x01 \x01(\fR\vyamlContent\"/\n" +
+	"\x15ApplyManifestResponse\x12\x16\n" +
+	"\x06taskId\x18\x01 \x01(\tR\x06taskId\"2\n" +
 	"\x18ValidateManifestResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\tR\x06status2\xcd\x01\n" +
 	"\x0fManifestService\x12Y\n" +
@@ -262,16 +262,15 @@ var file_manifest_proto_goTypes = []any{
 	(*ValidateManifestResponse)(nil), // 3: garage.manifest.ValidateManifestResponse
 }
 var file_manifest_proto_depIdxs = []int32{
-	0, // 0: garage.manifest.ApplyManifestResponse.results:type_name -> garage.manifest.ApplyResultResponse
-	1, // 1: garage.manifest.ManifestService.ApplyManifest:input_type -> garage.manifest.ManifestRequest
-	1, // 2: garage.manifest.ManifestService.ValidateManifest:input_type -> garage.manifest.ManifestRequest
-	2, // 3: garage.manifest.ManifestService.ApplyManifest:output_type -> garage.manifest.ApplyManifestResponse
-	3, // 4: garage.manifest.ManifestService.ValidateManifest:output_type -> garage.manifest.ValidateManifestResponse
-	3, // [3:5] is the sub-list for method output_type
-	1, // [1:3] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	1, // 0: garage.manifest.ManifestService.ApplyManifest:input_type -> garage.manifest.ManifestRequest
+	1, // 1: garage.manifest.ManifestService.ValidateManifest:input_type -> garage.manifest.ManifestRequest
+	2, // 2: garage.manifest.ManifestService.ApplyManifest:output_type -> garage.manifest.ApplyManifestResponse
+	3, // 3: garage.manifest.ManifestService.ValidateManifest:output_type -> garage.manifest.ValidateManifestResponse
+	2, // [2:4] is the sub-list for method output_type
+	0, // [0:2] is the sub-list for method input_type
+	0, // [0:0] is the sub-list for extension type_name
+	0, // [0:0] is the sub-list for extension extendee
+	0, // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_manifest_proto_init() }

@@ -9,10 +9,10 @@ import io.garage.infra.entity.ResourceTypeEnum;
 
 import java.util.Map;
 
-public record InfrastructureResourceSpec(
+public record ResourceSpec(
         String environment,
         String name, // ex: "payment-db", "assets-bucket"
-        String type, // Tipo do recurso cloud gerenciado (ex.: RDS, S3, ECS, EC2).
+        ResourceTypeEnum type, // Tipo do recurso cloud gerenciado (ex.: RDS, S3, ECS, EC2).
         Map<String, Object> configuration
 ) implements Spec {
 
@@ -20,14 +20,14 @@ public record InfrastructureResourceSpec(
         var resource = new InfrastructureResource();
         resource.name = this.name;
         resource.environment = environment;
-        resource.type = ResourceTypeEnum.valueOf(this.type);
+        resource.type = this.type;
         resource.status = ResourceStatusEnum.PENDING;
         resource.configurationJson = serializeConfiguration(jsonMapper);
         resource.persistAndFlush();
         return resource;
     }
 
-    private String serializeConfiguration(ObjectMapper jsonMapper) {
+    public String serializeConfiguration(ObjectMapper jsonMapper) {
         try {
             Map<String, Object> safeConfig = (this.configuration != null) ? this.configuration : Map.of();
             return jsonMapper.writeValueAsString(safeConfig);

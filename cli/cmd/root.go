@@ -26,8 +26,14 @@ func init() {
 	LoginCmd.Flags().StringP("password", "p", "", "Senha")
 	_ = LoginCmd.MarkFlagRequired("username")
 
+	CreateUserCmd.Flags().StringP("username", "u", "", "Usuário")
+	CreateUserCmd.Flags().StringP("password", "p", "", "Senha")
+	CreateUserCmd.Flags().StringP("email", "e", "", "E-mail")
+	_ = CreateUserCmd.MarkFlagRequired("username")
+	_ = CreateUserCmd.MarkFlagRequired("email")
+
 	ApplyCmd.Flags().StringP("file", "f", "", "Caminho para o arquivo manifest.yml")
 	_ = ApplyCmd.MarkFlagRequired("file")
 
-	rootCmd.AddCommand(LoginCmd, ApplyCmd)
+	rootCmd.AddCommand(LoginCmd, ApplyCmd, CreateUserCmd)
 }

@@ -3,26 +3,27 @@ package io.garage.manifest.model;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
+import io.garage.manifest.dispatcher.ManifestKindEnum;
 
 public class Metadata<T extends Spec> {
 
-    public String type;
+    public ManifestKindEnum kind;
     public T spec;
 
-    public Metadata(String type, T specNode) {
-        this.type = type;
+    public Metadata(ManifestKindEnum kind, T specNode) {
+        this.kind = kind;
         this.spec = specNode;
     }
 
     @JsonCreator
     public static Metadata<Spec> fromYaml(
-            @JsonProperty("type") String type,
+            @JsonProperty("kind") ManifestKindEnum kind,
             @JsonProperty("spec") JsonNode specNode) {
-        return new Metadata<>(type, Spec.parse(type, specNode));
+        return new Metadata<>(kind, Spec.parse(kind, specNode));
     }
 
-    public String getType() { return type; }
-    public void setType(String type) { this.type = type; }
+    public ManifestKindEnum getKind() { return kind; }
+    public void setKind(ManifestKindEnum kind) { this.kind = kind; }
 
     public T getSpec() { return this.spec; }
     public void setSpec(T spec) { this.spec = spec; }

@@ -1,9 +1,11 @@
 package io.garage.infra.entity;
 
 import java.time.Instant;
+import java.util.List;
 
 import io.garage.catalog.entity.Project;
 import io.garage.exceptions.DomainException;
+import io.garage.manifest.model.EnvironmentSpec;
 import io.quarkus.hibernate.orm.panache.PanacheEntity;
 import jakarta.persistence.*;
 
@@ -45,5 +47,13 @@ public class Environment extends PanacheEntity {
     public static Environment findByNameRequired(String environment) {
         return Environment.<Environment>find("name", environment).firstResultOptional()
                 .orElseThrow(() -> new DomainException("Environment is required"));
+    }
+
+    public void updateChanges(EnvironmentSpec spec) {
+        this.name = spec.name();
+        this.project = Project.findByNameRequired(spec.project());
+        this.awsRegion = spec.awsRegion();
+        this.awsAccountId = spec.awsAccountId();
+
     }
 }

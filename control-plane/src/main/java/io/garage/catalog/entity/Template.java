@@ -44,4 +44,11 @@ public class Template extends PanacheEntity {
     public static Template findByName(String name) {
         return find("name", name).firstResult();
     }
+
+    public void updateEntity(TemplateSpec spec) {
+        this.name = spec.name();
+        this.description = spec.description();
+        this.repositoryUrl = spec.repositoryUrl();
+        this.persistAndFlush();
+    }
 }

@@ -1,9 +1,8 @@
 package io.garage.infra.entity;
 
 public enum ResourceTypeEnum {
-    AWS_S3_BUCKET,
-    AWS_RDS_POSTGRES,
+    S3_BUCKET,
     RDS,
-    AWS_ECS_SERVICE,
-    AWS_EC2_INSTANCE
+    ECS,
+    EC2
 }

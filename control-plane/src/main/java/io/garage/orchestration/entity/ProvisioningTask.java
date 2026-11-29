@@ -1,11 +1,23 @@
 package io.garage.orchestration.entity;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import io.garage.auth.User;
+import io.garage.infra.entity.Environment;
 import io.garage.infra.entity.InfrastructureResource;
+import io.garage.infra.entity.ResourceStatusEnum;
+import io.garage.infra.entity.ResourceTypeEnum;
+import io.garage.manifest.dispatcher.ApplyContext;
+import io.garage.manifest.model.EnvKey;
+import io.garage.manifest.model.ResourceSpec;
 import io.quarkus.hibernate.orm.panache.PanacheEntity;
 import jakarta.persistence.*;
 
 import java.time.Instant;
+import java.util.*;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 /**
  * Registra a execução de um trabalho assíncrono de provisionamento, modificação ou destruição
@@ -46,6 +58,18 @@ public class ProvisioningTask extends PanacheEntity {
     public String executionLogs; // Buffer de saída do Terraform para streaming na CLI
 
     public Instant startedAt;
+
     public Instant finishedAt;
+
+    protected ProvisioningTask() {}
+
+    public ProvisioningTask(InfrastructureResource resource, User user, TaskActionEnum action) {
+        this.resource = resource;
+        this.triggeredBy = user;
+        this.action = action;
+        this.startedAt = Instant.now();
+        this.persistAndFlush();
+    }
+
 
 }

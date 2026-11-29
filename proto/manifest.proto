@@ -13,7 +13,7 @@ service ManifestService {
 }
 
 message ApplyResultResponse {
-  string type = 1;
+  string kind = 1;
   string name = 2;
   string status = 3;
   string message = 4;
@@ -24,7 +24,7 @@ message ManifestRequest {
 }
 
 message ApplyManifestResponse {
-  repeated ApplyResultResponse results = 1;
+  string taskId = 1;
 }
 
 message ValidateManifestResponse {

@@ -1,6 +1,6 @@
 package io.garage.manifest.dispatcher;
 
-public enum ManifestyTypeEnum {
+public enum ManifestyKindEnum {
     TEMPLATE,
     EMVIRONMENT,
     RESOURCE,

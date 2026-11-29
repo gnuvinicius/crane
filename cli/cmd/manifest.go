@@ -13,8 +13,9 @@ import (
 )
 
 var ApplyCmd = &cobra.Command{
-	Use:   "apply -f manifest.yml",
-	Short: "Aplica um manifesto YAML no control plane",
+	Use:          "apply -f manifest.yml",
+	Short:        "Aplica um manifesto YAML no control plane",
+	SilenceUsage: true,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		filePath, _ := cmd.Flags().GetString("file")
 
@@ -47,7 +48,7 @@ var ApplyCmd = &cobra.Command{
 			YamlContent: yamlBytes,
 		})
 		if err != nil {
-			return fmt.Errorf("erro ao aplicar manifesto: %w", err)
+			return fmt.Errorf("erro ao aplicar manifesto: %w", client.FormatError(err))
 		}
 
 		fmt.Println("manifesto aplicado com sucesso.")

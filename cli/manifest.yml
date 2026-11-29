@@ -1,37 +1,44 @@
 version: "1.0"
 
 metadata:
-  - type: template
-    spec:
-        name: quarkus-api
-        description: Microservice java 21 com quarkus 3 e postgresql
-        repositoryUrl: https://github.com/gnuvinicius/quarkus-api
+#  - kind: template
+#    spec:
+#        name: quarkus-api
+#        description: Microservice java 21 com quarkus 3 e postgresql
+#        repositoryUrl: https://github.com/gnuvinicius/quarkus-api
+#
+#  - kind: template
+#    spec:
+#        name: react-app
+#        description: React app com vite e tailwind
+#        repositoryUrl: https://github.com/gnuvinicius/react-app
 
-  - type: template
+#  - kind: project
+#    spec:
+#      name: Mecaniza
+#      description: projeto para gestão de oficina de motocicletas
+#      repositoryUrl: https://github.com/gnuvinicius/Mecaniza
+#      template: quarkus-api
+#
+  - kind: environment
     spec:
-        name: react-app
-        description: React app com vite e tailwind
-        repositoryUrl: https://github.com/gnuvinicius/react-app
-
-  - type: project
-    spec:
-      name: Mecaniza
-      description: projeto para gestão de oficina de motocicletas
-      repositoryUrl: https://github.com/gnuvinicius/Mecaniza
-      template: quarkus-api
-
-  - type: environment
-    spec:
-      name: mecaniza-dev
+      name: garage-dev
       project: Mecaniza
       awsRegion: us-east-1
       awsAccountId: 260761541415
 
-  - type: resource
+  - kind: environment
     spec:
-      name: mecanizadb-dev
+      name: garage-qa
+      project: Mecaniza
+      awsRegion: us-east-1
+      awsAccountId: 260761541415
+
+  - kind: resource
+    spec:
+      name: mczdb-dev
       type: RDS
-      environment: mecaniza-dev
+      environment: garage-dev
       configuration:
         instanceClass: db.t4g.micro
         storageGb: 20
@@ -43,3 +50,28 @@ metadata:
           - 10.0.2.0/24
         tags:
           costCenter: fin-01
+
+  - kind: resource
+    spec:
+      name: mczdb-qa
+      type: ECS
+      environment: garage-qa
+      configuration:
+        instanceClass: db.t4g.micro
+        storageGb: 20
+        engine: postgres
+        multiAz: false
+        backupRetentionDays: 7
+        allowedCidrs:
+          - 10.0.1.0/24
+          - 10.0.2.0/24
+        tags:
+          costCenter: fin-01
+
+  - kind: resource
+    spec:
+      name: mcz-srv-dev
+      type: ECS
+      environment: garage-dev
+      configuration:
+        instanceClass: test

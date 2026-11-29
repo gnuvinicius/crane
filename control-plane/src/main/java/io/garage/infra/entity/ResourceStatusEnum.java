@@ -6,5 +6,6 @@ public enum ResourceStatusEnum {
     READY,          // Recurso criado com sucesso
     FAILED,         // Falha no provisionamento
     DESTROYING,     // Exclusão em andamento
+    DELETING,
     DESTROYED       // Recurso removido
 }
