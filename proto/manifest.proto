@@ -8,23 +8,40 @@ option java_package = "io.garage.manifest.grpc";
 option go_package = "github.com/gnuvinicius/crane/cli/gen;gen";
 
 service ManifestService {
-  rpc ApplyManifest (ManifestRequest) returns (ApplyManifestResponse);
+  rpc ApplyManifest (ManifestRequest) returns (ApplyResponse);
   rpc ValidateManifest (ManifestRequest) returns (ValidateManifestResponse);
 }
 
-message ApplyResultResponse {
-  string kind = 1;
-  string name = 2;
-  string status = 3;
-  string message = 4;
+enum ApplyAction {
+  APPLY_ACTION_UNSPECIFIED = 0;
+  CREATED = 1;
+  UPDATED = 2;
+  UNCHANGED = 3;
+  DELETING = 4;
+}
+
+message AppliedResource {
+  string kind = 1;        // ex: "template", "project", "environment", "resource"
+  string name = 2;        // ex: "mecanizadb-dev"
+  string environment = 3; // opcional (preenchido para resources)
+  ApplyAction action = 4; // CREATED, UPDATED, UNCHANGED, DELETING
+  string status = 5;      // ex: "ACTIVE" (catálogo) ou "PENDING" (infra)
+}
+
+message ProvisioningTaskSummary {
+  int64 task_id = 1;
+  string resource_name = 2;
+  string environment = 3;
+  string action = 4;      // CREATE, UPDATE, DESTROY
+}
+
+message ApplyResponse {
+  repeated AppliedResource resources = 1;
+  repeated ProvisioningTaskSummary tasks = 2;
 }
 
 message ManifestRequest {
   bytes yaml_content = 1;
-}
-
-message ApplyManifestResponse {
-  string taskId = 1;
 }
 
 message ValidateManifestResponse {

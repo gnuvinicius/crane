@@ -1,10 +1,8 @@
-package io.garage.manifest.service;
+package io.garage.manifest.appliers;
 
 import io.garage.catalog.entity.Project;
 import io.garage.infra.entity.Environment;
 import io.garage.manifest.dispatcher.ApplyContext;
-import io.garage.manifest.dispatcher.ApplyResult;
-import io.garage.manifest.dispatcher.ManifestyKindEnum;
 import io.garage.manifest.dispatcher.SpecApplier;
 import io.garage.manifest.model.EnvironmentSpec;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -25,6 +23,7 @@ public class EnvironmentSpecApplier implements SpecApplier<EnvironmentSpec> {
 
     @Override
     public void apply(List<EnvironmentSpec> specs, ApplyContext context) {
+
         specs.forEach(s -> execute(s, context));
     }
 

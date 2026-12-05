@@ -27,7 +27,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type ManifestServiceClient interface {
-	ApplyManifest(ctx context.Context, in *ManifestRequest, opts ...grpc.CallOption) (*ApplyManifestResponse, error)
+	ApplyManifest(ctx context.Context, in *ManifestRequest, opts ...grpc.CallOption) (*ApplyResponse, error)
 	ValidateManifest(ctx context.Context, in *ManifestRequest, opts ...grpc.CallOption) (*ValidateManifestResponse, error)
 }
 
@@ -39,9 +39,9 @@ func NewManifestServiceClient(cc grpc.ClientConnInterface) ManifestServiceClient
 	return &manifestServiceClient{cc}
 }
 
-func (c *manifestServiceClient) ApplyManifest(ctx context.Context, in *ManifestRequest, opts ...grpc.CallOption) (*ApplyManifestResponse, error) {
+func (c *manifestServiceClient) ApplyManifest(ctx context.Context, in *ManifestRequest, opts ...grpc.CallOption) (*ApplyResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ApplyManifestResponse)
+	out := new(ApplyResponse)
 	err := c.cc.Invoke(ctx, ManifestService_ApplyManifest_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -63,7 +63,7 @@ func (c *manifestServiceClient) ValidateManifest(ctx context.Context, in *Manife
 // All implementations must embed UnimplementedManifestServiceServer
 // for forward compatibility.
 type ManifestServiceServer interface {
-	ApplyManifest(context.Context, *ManifestRequest) (*ApplyManifestResponse, error)
+	ApplyManifest(context.Context, *ManifestRequest) (*ApplyResponse, error)
 	ValidateManifest(context.Context, *ManifestRequest) (*ValidateManifestResponse, error)
 	mustEmbedUnimplementedManifestServiceServer()
 }
@@ -75,7 +75,7 @@ type ManifestServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedManifestServiceServer struct{}
 
-func (UnimplementedManifestServiceServer) ApplyManifest(context.Context, *ManifestRequest) (*ApplyManifestResponse, error) {
+func (UnimplementedManifestServiceServer) ApplyManifest(context.Context, *ManifestRequest) (*ApplyResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ApplyManifest not implemented")
 }
 func (UnimplementedManifestServiceServer) ValidateManifest(context.Context, *ManifestRequest) (*ValidateManifestResponse, error) {

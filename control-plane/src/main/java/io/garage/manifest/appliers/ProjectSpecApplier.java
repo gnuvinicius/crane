@@ -1,10 +1,8 @@
-package io.garage.manifest.service;
+package io.garage.manifest.appliers;
 
 import io.garage.catalog.entity.Project;
 import io.garage.catalog.entity.Template;
 import io.garage.manifest.dispatcher.ApplyContext;
-import io.garage.manifest.dispatcher.ApplyResult;
-import io.garage.manifest.dispatcher.ManifestyKindEnum;
 import io.garage.manifest.dispatcher.SpecApplier;
 import io.garage.manifest.model.ProjectSpec;
 import jakarta.enterprise.context.ApplicationScoped;

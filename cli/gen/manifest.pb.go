@@ -21,30 +21,86 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type ApplyResultResponse struct {
+type ApplyAction int32
+
+const (
+	ApplyAction_APPLY_ACTION_UNSPECIFIED ApplyAction = 0
+	ApplyAction_CREATED                  ApplyAction = 1
+	ApplyAction_UPDATED                  ApplyAction = 2
+	ApplyAction_UNCHANGED                ApplyAction = 3
+	ApplyAction_DELETING                 ApplyAction = 4
+)
+
+// Enum value maps for ApplyAction.
+var (
+	ApplyAction_name = map[int32]string{
+		0: "APPLY_ACTION_UNSPECIFIED",
+		1: "CREATED",
+		2: "UPDATED",
+		3: "UNCHANGED",
+		4: "DELETING",
+	}
+	ApplyAction_value = map[string]int32{
+		"APPLY_ACTION_UNSPECIFIED": 0,
+		"CREATED":                  1,
+		"UPDATED":                  2,
+		"UNCHANGED":                3,
+		"DELETING":                 4,
+	}
+)
+
+func (x ApplyAction) Enum() *ApplyAction {
+	p := new(ApplyAction)
+	*p = x
+	return p
+}
+
+func (x ApplyAction) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ApplyAction) Descriptor() protoreflect.EnumDescriptor {
+	return file_manifest_proto_enumTypes[0].Descriptor()
+}
+
+func (ApplyAction) Type() protoreflect.EnumType {
+	return &file_manifest_proto_enumTypes[0]
+}
+
+func (x ApplyAction) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ApplyAction.Descriptor instead.
+func (ApplyAction) EnumDescriptor() ([]byte, []int) {
+	return file_manifest_proto_rawDescGZIP(), []int{0}
+}
+
+type AppliedResource struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Kind          string                 `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Status        string                 `protobuf:"bytes,3,opt,name=status,proto3" json:"status,omitempty"`
-	Message       string                 `protobuf:"bytes,4,opt,name=message,proto3" json:"message,omitempty"`
+	Kind          string                 `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"`                                       // ex: "template", "project", "environment", "resource"
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`                                       // ex: "mecanizadb-dev"
+	Environment   string                 `protobuf:"bytes,3,opt,name=environment,proto3" json:"environment,omitempty"`                         // opcional (preenchido para resources)
+	Action        ApplyAction            `protobuf:"varint,4,opt,name=action,proto3,enum=garage.manifest.ApplyAction" json:"action,omitempty"` // CREATED, UPDATED, UNCHANGED, DELETING
+	Status        string                 `protobuf:"bytes,5,opt,name=status,proto3" json:"status,omitempty"`                                   // ex: "ACTIVE" (catálogo) ou "PENDING" (infra)
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ApplyResultResponse) Reset() {
-	*x = ApplyResultResponse{}
+func (x *AppliedResource) Reset() {
+	*x = AppliedResource{}
 	mi := &file_manifest_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ApplyResultResponse) String() string {
+func (x *AppliedResource) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ApplyResultResponse) ProtoMessage() {}
+func (*AppliedResource) ProtoMessage() {}
 
-func (x *ApplyResultResponse) ProtoReflect() protoreflect.Message {
+func (x *AppliedResource) ProtoReflect() protoreflect.Message {
 	mi := &file_manifest_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -56,37 +112,164 @@ func (x *ApplyResultResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ApplyResultResponse.ProtoReflect.Descriptor instead.
-func (*ApplyResultResponse) Descriptor() ([]byte, []int) {
+// Deprecated: Use AppliedResource.ProtoReflect.Descriptor instead.
+func (*AppliedResource) Descriptor() ([]byte, []int) {
 	return file_manifest_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *ApplyResultResponse) GetKind() string {
+func (x *AppliedResource) GetKind() string {
 	if x != nil {
 		return x.Kind
 	}
 	return ""
 }
 
-func (x *ApplyResultResponse) GetName() string {
+func (x *AppliedResource) GetName() string {
 	if x != nil {
 		return x.Name
 	}
 	return ""
 }
 
-func (x *ApplyResultResponse) GetStatus() string {
+func (x *AppliedResource) GetEnvironment() string {
+	if x != nil {
+		return x.Environment
+	}
+	return ""
+}
+
+func (x *AppliedResource) GetAction() ApplyAction {
+	if x != nil {
+		return x.Action
+	}
+	return ApplyAction_APPLY_ACTION_UNSPECIFIED
+}
+
+func (x *AppliedResource) GetStatus() string {
 	if x != nil {
 		return x.Status
 	}
 	return ""
 }
 
-func (x *ApplyResultResponse) GetMessage() string {
+type ProvisioningTaskSummary struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TaskId        int64                  `protobuf:"varint,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	ResourceName  string                 `protobuf:"bytes,2,opt,name=resource_name,json=resourceName,proto3" json:"resource_name,omitempty"`
+	Environment   string                 `protobuf:"bytes,3,opt,name=environment,proto3" json:"environment,omitempty"`
+	Action        string                 `protobuf:"bytes,4,opt,name=action,proto3" json:"action,omitempty"` // CREATE, UPDATE, DESTROY
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProvisioningTaskSummary) Reset() {
+	*x = ProvisioningTaskSummary{}
+	mi := &file_manifest_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProvisioningTaskSummary) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProvisioningTaskSummary) ProtoMessage() {}
+
+func (x *ProvisioningTaskSummary) ProtoReflect() protoreflect.Message {
+	mi := &file_manifest_proto_msgTypes[1]
 	if x != nil {
-		return x.Message
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProvisioningTaskSummary.ProtoReflect.Descriptor instead.
+func (*ProvisioningTaskSummary) Descriptor() ([]byte, []int) {
+	return file_manifest_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *ProvisioningTaskSummary) GetTaskId() int64 {
+	if x != nil {
+		return x.TaskId
+	}
+	return 0
+}
+
+func (x *ProvisioningTaskSummary) GetResourceName() string {
+	if x != nil {
+		return x.ResourceName
 	}
 	return ""
+}
+
+func (x *ProvisioningTaskSummary) GetEnvironment() string {
+	if x != nil {
+		return x.Environment
+	}
+	return ""
+}
+
+func (x *ProvisioningTaskSummary) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+type ApplyResponse struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	Resources     []*AppliedResource         `protobuf:"bytes,1,rep,name=resources,proto3" json:"resources,omitempty"`
+	Tasks         []*ProvisioningTaskSummary `protobuf:"bytes,2,rep,name=tasks,proto3" json:"tasks,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ApplyResponse) Reset() {
+	*x = ApplyResponse{}
+	mi := &file_manifest_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ApplyResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ApplyResponse) ProtoMessage() {}
+
+func (x *ApplyResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_manifest_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ApplyResponse.ProtoReflect.Descriptor instead.
+func (*ApplyResponse) Descriptor() ([]byte, []int) {
+	return file_manifest_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *ApplyResponse) GetResources() []*AppliedResource {
+	if x != nil {
+		return x.Resources
+	}
+	return nil
+}
+
+func (x *ApplyResponse) GetTasks() []*ProvisioningTaskSummary {
+	if x != nil {
+		return x.Tasks
+	}
+	return nil
 }
 
 type ManifestRequest struct {
@@ -98,7 +281,7 @@ type ManifestRequest struct {
 
 func (x *ManifestRequest) Reset() {
 	*x = ManifestRequest{}
-	mi := &file_manifest_proto_msgTypes[1]
+	mi := &file_manifest_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -110,7 +293,7 @@ func (x *ManifestRequest) String() string {
 func (*ManifestRequest) ProtoMessage() {}
 
 func (x *ManifestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_manifest_proto_msgTypes[1]
+	mi := &file_manifest_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -123,7 +306,7 @@ func (x *ManifestRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ManifestRequest.ProtoReflect.Descriptor instead.
 func (*ManifestRequest) Descriptor() ([]byte, []int) {
-	return file_manifest_proto_rawDescGZIP(), []int{1}
+	return file_manifest_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *ManifestRequest) GetYamlContent() []byte {
@@ -131,50 +314,6 @@ func (x *ManifestRequest) GetYamlContent() []byte {
 		return x.YamlContent
 	}
 	return nil
-}
-
-type ApplyManifestResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	TaskId        string                 `protobuf:"bytes,1,opt,name=taskId,proto3" json:"taskId,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ApplyManifestResponse) Reset() {
-	*x = ApplyManifestResponse{}
-	mi := &file_manifest_proto_msgTypes[2]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ApplyManifestResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ApplyManifestResponse) ProtoMessage() {}
-
-func (x *ApplyManifestResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_manifest_proto_msgTypes[2]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ApplyManifestResponse.ProtoReflect.Descriptor instead.
-func (*ApplyManifestResponse) Descriptor() ([]byte, []int) {
-	return file_manifest_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *ApplyManifestResponse) GetTaskId() string {
-	if x != nil {
-		return x.TaskId
-	}
-	return ""
 }
 
 type ValidateManifestResponse struct {
@@ -186,7 +325,7 @@ type ValidateManifestResponse struct {
 
 func (x *ValidateManifestResponse) Reset() {
 	*x = ValidateManifestResponse{}
-	mi := &file_manifest_proto_msgTypes[3]
+	mi := &file_manifest_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -198,7 +337,7 @@ func (x *ValidateManifestResponse) String() string {
 func (*ValidateManifestResponse) ProtoMessage() {}
 
 func (x *ValidateManifestResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_manifest_proto_msgTypes[3]
+	mi := &file_manifest_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -211,7 +350,7 @@ func (x *ValidateManifestResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ValidateManifestResponse.ProtoReflect.Descriptor instead.
 func (*ValidateManifestResponse) Descriptor() ([]byte, []int) {
-	return file_manifest_proto_rawDescGZIP(), []int{3}
+	return file_manifest_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *ValidateManifestResponse) GetStatus() string {
@@ -225,20 +364,33 @@ var File_manifest_proto protoreflect.FileDescriptor
 
 const file_manifest_proto_rawDesc = "" +
 	"\n" +
-	"\x0emanifest.proto\x12\x0fgarage.manifest\"o\n" +
-	"\x13ApplyResultResponse\x12\x12\n" +
+	"\x0emanifest.proto\x12\x0fgarage.manifest\"\xa9\x01\n" +
+	"\x0fAppliedResource\x12\x12\n" +
 	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12\x16\n" +
-	"\x06status\x18\x03 \x01(\tR\x06status\x12\x18\n" +
-	"\amessage\x18\x04 \x01(\tR\amessage\"4\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
+	"\venvironment\x18\x03 \x01(\tR\venvironment\x124\n" +
+	"\x06action\x18\x04 \x01(\x0e2\x1c.garage.manifest.ApplyActionR\x06action\x12\x16\n" +
+	"\x06status\x18\x05 \x01(\tR\x06status\"\x91\x01\n" +
+	"\x17ProvisioningTaskSummary\x12\x17\n" +
+	"\atask_id\x18\x01 \x01(\x03R\x06taskId\x12#\n" +
+	"\rresource_name\x18\x02 \x01(\tR\fresourceName\x12 \n" +
+	"\venvironment\x18\x03 \x01(\tR\venvironment\x12\x16\n" +
+	"\x06action\x18\x04 \x01(\tR\x06action\"\x8f\x01\n" +
+	"\rApplyResponse\x12>\n" +
+	"\tresources\x18\x01 \x03(\v2 .garage.manifest.AppliedResourceR\tresources\x12>\n" +
+	"\x05tasks\x18\x02 \x03(\v2(.garage.manifest.ProvisioningTaskSummaryR\x05tasks\"4\n" +
 	"\x0fManifestRequest\x12!\n" +
-	"\fyaml_content\x18\x01 \x01(\fR\vyamlContent\"/\n" +
-	"\x15ApplyManifestResponse\x12\x16\n" +
-	"\x06taskId\x18\x01 \x01(\tR\x06taskId\"2\n" +
+	"\fyaml_content\x18\x01 \x01(\fR\vyamlContent\"2\n" +
 	"\x18ValidateManifestResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\tR\x06status2\xcd\x01\n" +
-	"\x0fManifestService\x12Y\n" +
-	"\rApplyManifest\x12 .garage.manifest.ManifestRequest\x1a&.garage.manifest.ApplyManifestResponse\x12_\n" +
+	"\x06status\x18\x01 \x01(\tR\x06status*b\n" +
+	"\vApplyAction\x12\x1c\n" +
+	"\x18APPLY_ACTION_UNSPECIFIED\x10\x00\x12\v\n" +
+	"\aCREATED\x10\x01\x12\v\n" +
+	"\aUPDATED\x10\x02\x12\r\n" +
+	"\tUNCHANGED\x10\x03\x12\f\n" +
+	"\bDELETING\x10\x042\xc5\x01\n" +
+	"\x0fManifestService\x12Q\n" +
+	"\rApplyManifest\x12 .garage.manifest.ManifestRequest\x1a\x1e.garage.manifest.ApplyResponse\x12_\n" +
 	"\x10ValidateManifest\x12 .garage.manifest.ManifestRequest\x1a).garage.manifest.ValidateManifestResponseBT\n" +
 	"\x17io.garage.manifest.grpcB\rManifestProtoP\x01Z(github.com/gnuvinicius/crane/cli/gen;genb\x06proto3"
 
@@ -254,23 +406,29 @@ func file_manifest_proto_rawDescGZIP() []byte {
 	return file_manifest_proto_rawDescData
 }
 
-var file_manifest_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_manifest_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_manifest_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_manifest_proto_goTypes = []any{
-	(*ApplyResultResponse)(nil),      // 0: garage.manifest.ApplyResultResponse
-	(*ManifestRequest)(nil),          // 1: garage.manifest.ManifestRequest
-	(*ApplyManifestResponse)(nil),    // 2: garage.manifest.ApplyManifestResponse
-	(*ValidateManifestResponse)(nil), // 3: garage.manifest.ValidateManifestResponse
+	(ApplyAction)(0),                 // 0: garage.manifest.ApplyAction
+	(*AppliedResource)(nil),          // 1: garage.manifest.AppliedResource
+	(*ProvisioningTaskSummary)(nil),  // 2: garage.manifest.ProvisioningTaskSummary
+	(*ApplyResponse)(nil),            // 3: garage.manifest.ApplyResponse
+	(*ManifestRequest)(nil),          // 4: garage.manifest.ManifestRequest
+	(*ValidateManifestResponse)(nil), // 5: garage.manifest.ValidateManifestResponse
 }
 var file_manifest_proto_depIdxs = []int32{
-	1, // 0: garage.manifest.ManifestService.ApplyManifest:input_type -> garage.manifest.ManifestRequest
-	1, // 1: garage.manifest.ManifestService.ValidateManifest:input_type -> garage.manifest.ManifestRequest
-	2, // 2: garage.manifest.ManifestService.ApplyManifest:output_type -> garage.manifest.ApplyManifestResponse
-	3, // 3: garage.manifest.ManifestService.ValidateManifest:output_type -> garage.manifest.ValidateManifestResponse
-	2, // [2:4] is the sub-list for method output_type
-	0, // [0:2] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	0, // 0: garage.manifest.AppliedResource.action:type_name -> garage.manifest.ApplyAction
+	1, // 1: garage.manifest.ApplyResponse.resources:type_name -> garage.manifest.AppliedResource
+	2, // 2: garage.manifest.ApplyResponse.tasks:type_name -> garage.manifest.ProvisioningTaskSummary
+	4, // 3: garage.manifest.ManifestService.ApplyManifest:input_type -> garage.manifest.ManifestRequest
+	4, // 4: garage.manifest.ManifestService.ValidateManifest:input_type -> garage.manifest.ManifestRequest
+	3, // 5: garage.manifest.ManifestService.ApplyManifest:output_type -> garage.manifest.ApplyResponse
+	5, // 6: garage.manifest.ManifestService.ValidateManifest:output_type -> garage.manifest.ValidateManifestResponse
+	5, // [5:7] is the sub-list for method output_type
+	3, // [3:5] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_manifest_proto_init() }
@@ -283,13 +441,14 @@ func file_manifest_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_manifest_proto_rawDesc), len(file_manifest_proto_rawDesc)),
-			NumEnums:      0,
-			NumMessages:   4,
+			NumEnums:      1,
+			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_manifest_proto_goTypes,
 		DependencyIndexes: file_manifest_proto_depIdxs,
+		EnumInfos:         file_manifest_proto_enumTypes,
 		MessageInfos:      file_manifest_proto_msgTypes,
 	}.Build()
 	File_manifest_proto = out.File

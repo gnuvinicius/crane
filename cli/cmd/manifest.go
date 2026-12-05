@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"text/tabwriter"
 	"time"
 
 	"github.com/gnuvinicius/crane/cli/gen"
@@ -44,14 +45,80 @@ var ApplyCmd = &cobra.Command{
 
 		manifestClient := gen.NewManifestServiceClient(conn)
 
-		_, err = manifestClient.ApplyManifest(authCtx, &gen.ManifestRequest{
+		resp, err := manifestClient.ApplyManifest(authCtx, &gen.ManifestRequest{
 			YamlContent: yamlBytes,
 		})
 		if err != nil {
 			return fmt.Errorf("erro ao aplicar manifesto: %w", client.FormatError(err))
 		}
 
-		fmt.Println("manifesto aplicado com sucesso.")
-		return nil
+		w := tabwriter.NewWriter(cmd.OutOrStdout(), 0, 0, 3, ' ', 0)
+
+		if len(resp.GetResources()) > 0 {
+			_, err := fmt.Fprintln(w, "RECURSOS:")
+			if err != nil {
+				return err
+			}
+			_, err = fmt.Fprintln(w, "KIND\tNAME\tENVIRONMENT\tACTION\tSTATUS")
+			if err != nil {
+				return err
+			}
+			for _, r := range resp.GetResources() {
+				env := r.GetEnvironment()
+				if env == "" {
+					env = ""
+				}
+				_, err := fmt.Fprintf(w, "%s\t%s\t%s\t%s\t%s\n",
+					r.GetKind(),
+					r.GetName(),
+					env,
+					r.GetAction().String(),
+					r.GetStatus())
+				if err != nil {
+					return err
+				}
+			}
+		}
+
+		if len(resp.GetTasks()) > 0 {
+			if len(resp.GetResources()) > 0 {
+				_, err := fmt.Fprintln(w)
+				if err != nil {
+					return err
+				}
+			}
+			_, err := fmt.Fprintln(w, "TASKS DE PROVISIONAMENTO:")
+			if err != nil {
+				return err
+			}
+			_, err = fmt.Fprintln(w, "TASK ID\tRESOURCE\tENVIRONMENT\tACTION")
+			if err != nil {
+				return err
+			}
+			for _, t := range resp.GetTasks() {
+				env := t.GetEnvironment()
+				if env == "" {
+					env = "-"
+				}
+				_, err := fmt.Fprintf(w, "%d\t%s\t%s\t%s\n",
+					t.GetTaskId(),
+					t.GetResourceName(),
+					env,
+					t.GetAction(),
+				)
+				if err != nil {
+					return err
+				}
+			}
+		}
+
+		if len(resp.GetResources()) == 0 && len(resp.GetTasks()) == 0 {
+			_, err := fmt.Fprintln(w, "Nenhuma alteração aplicada.")
+			if err != nil {
+				return err
+			}
+		}
+
+		return w.Flush()
 	},
 }
