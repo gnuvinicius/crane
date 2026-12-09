@@ -1,4 +1,4 @@
-package io.garage.infra.entity;
+package io.garage.enums;
 
 public enum ResourceStatusEnum {
     PENDING,        // Solicitado pela CLI, aguardando execução

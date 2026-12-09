@@ -4,15 +4,15 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.garage.infra.entity.Environment;
 import io.garage.infra.entity.InfrastructureResource;
-import io.garage.infra.entity.ResourceStatusEnum;
-import io.garage.infra.entity.ResourceTypeEnum;
+import io.garage.enums.ResourceStatusEnum;
+import io.garage.enums.ResourceType;
 
 import java.util.Map;
 
 public record ResourceSpec(
         String environment,
         String name, // ex: "payment-db", "assets-bucket"
-        ResourceTypeEnum type, // Tipo do recurso cloud gerenciado (ex.: RDS, S3, ECS, EC2).
+        ResourceType type, // Tipo do recurso cloud gerenciado (ex.: RDS, S3, ECS, EC2).
         Map<String, Object> configuration
 ) implements Spec {
 

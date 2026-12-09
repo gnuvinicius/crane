@@ -1,5 +1,7 @@
 package io.garage.infra.entity;
 
+import io.garage.enums.ResourceStatusEnum;
+import io.garage.enums.ResourceType;
 import io.garage.manifest.model.ResourceSpec;
 import io.garage.orchestration.entity.ProvisioningTask;
 import io.quarkus.hibernate.orm.panache.PanacheEntity;
@@ -23,7 +25,7 @@ import java.util.List;
  *
  * @see Environment
  * @see ProvisioningTask
- * @see ResourceTypeEnum
+ * @see ResourceType
  * @see ResourceStatusEnum
  */
 @Entity
@@ -43,7 +45,7 @@ public class InfrastructureResource extends PanacheEntity {
     @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.VARCHAR)
     @Column(nullable = false)
-    public ResourceTypeEnum type;
+    public ResourceType type;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)

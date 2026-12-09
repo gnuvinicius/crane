@@ -1,4 +1,4 @@
-package io.garage.auth;
+package io.garage.enums;
 
 public enum UserRoleEnum {
     ADMIN, DEVELOPER

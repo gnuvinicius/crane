@@ -3,6 +3,7 @@ package io.garage.catalog.entity;
 import java.time.Instant;
 
 import io.garage.auth.User;
+import io.garage.enums.ProjectStatusEnum;
 import io.garage.exceptions.DomainException;
 import io.grpc.Status;
 import io.quarkus.hibernate.orm.panache.PanacheEntity;

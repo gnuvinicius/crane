@@ -1,4 +1,4 @@
-package io.garage.manifest.dispatcher;
+package io.garage.enums;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;

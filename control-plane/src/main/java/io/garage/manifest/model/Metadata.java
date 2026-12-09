@@ -3,7 +3,7 @@ package io.garage.manifest.model;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
-import io.garage.manifest.dispatcher.ManifestKindEnum;
+import io.garage.enums.ManifestKindEnum;
 
 public class Metadata<T extends Spec> {
 

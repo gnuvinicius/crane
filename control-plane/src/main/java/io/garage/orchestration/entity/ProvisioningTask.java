@@ -1,23 +1,11 @@
 package io.garage.orchestration.entity;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.garage.auth.User;
-import io.garage.infra.entity.Environment;
 import io.garage.infra.entity.InfrastructureResource;
-import io.garage.infra.entity.ResourceStatusEnum;
-import io.garage.infra.entity.ResourceTypeEnum;
-import io.garage.manifest.dispatcher.ApplyContext;
-import io.garage.manifest.model.EnvKey;
-import io.garage.manifest.model.ResourceSpec;
 import io.quarkus.hibernate.orm.panache.PanacheEntity;
 import jakarta.persistence.*;
 
 import java.time.Instant;
-import java.util.*;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 
 /**
  * Registra a execução de um trabalho assíncrono de provisionamento, modificação ou destruição
@@ -31,8 +19,8 @@ import java.util.stream.Collectors;
  *
  * @see InfrastructureResource
  * @see User
- * @see TaskActionEnum
- * @see TaskStatusEnum
+ * @see TaskAction
+ * @see TaskStatus
  */
 @Entity
 @Table(name = "provisioning_tasks")
@@ -48,11 +36,11 @@ public class ProvisioningTask extends PanacheEntity {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    public TaskActionEnum action;
+    public TaskAction action;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    public TaskStatusEnum status = TaskStatusEnum.QUEUED;
+    public TaskStatus status = TaskStatus.QUEUED;
 
     @Column(columnDefinition = "TEXT")
     public String executionLogs; // Buffer de saída do Terraform para streaming na CLI
@@ -63,7 +51,7 @@ public class ProvisioningTask extends PanacheEntity {
 
     protected ProvisioningTask() {}
 
-    public ProvisioningTask(InfrastructureResource resource, User user, TaskActionEnum action) {
+    public ProvisioningTask(InfrastructureResource resource, User user, TaskAction action) {
         this.resource = resource;
         this.triggeredBy = user;
         this.action = action;

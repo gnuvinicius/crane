@@ -3,6 +3,8 @@ package io.garage.auth;
 import java.time.Instant;
 import java.util.Optional;
 
+import io.garage.enums.UserRoleEnum;
+import io.garage.exceptions.DomainException;
 import io.quarkus.hibernate.orm.panache.PanacheEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -42,6 +44,11 @@ public class User extends PanacheEntity {
 
     public static Optional<User> findByUsername(String username) {
         return find("username", username).firstResultOptional();
+    }
+
+    public static User findByRequired(Long id) {
+        return User.<User>findByIdOptional(id)
+                .orElseThrow(() -> new DomainException("user not found"));
     }
 }
 

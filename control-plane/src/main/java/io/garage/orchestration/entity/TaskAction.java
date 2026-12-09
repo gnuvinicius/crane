@@ -1,5 +1,5 @@
 package io.garage.orchestration.entity;
 
-public enum TaskActionEnum {
+public enum TaskAction {
     CREATE, UPDATE, DESTROY
 }

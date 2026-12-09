@@ -3,15 +3,17 @@ package io.garage.manifest.appliers;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.garage.auth.ApplyContext;
+import io.garage.auth.JwtServerInterceptor;
+import io.garage.auth.User;
 import io.garage.infra.entity.Environment;
 import io.garage.infra.entity.InfrastructureResource;
-import io.garage.infra.entity.ResourceStatusEnum;
-import io.garage.infra.entity.ResourceTypeEnum;
-import io.garage.manifest.dispatcher.*;
+import io.garage.enums.ResourceStatusEnum;
+import io.garage.enums.ResourceType;
 import io.garage.manifest.grpc.ApplyAction;
 import io.garage.manifest.model.ResourceSpec;
 import io.garage.orchestration.entity.ProvisioningTask;
-import io.garage.orchestration.entity.TaskActionEnum;
+import io.garage.orchestration.entity.TaskAction;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import org.jspecify.annotations.NonNull;
@@ -36,7 +38,7 @@ public class ResourceSpecApplier implements SpecApplier<ResourceSpec> {
     }
 
     @Override
-    public void apply(List<ResourceSpec> specs, ApplyContext context) {
+    public void apply(List<ResourceSpec> specs) {
         Map<String, List<ResourceSpec>> resourcesSpecsByEnv = specs.stream()
                 .collect(Collectors.groupingBy(
                         ResourceSpec::environment,
@@ -48,17 +50,18 @@ public class ResourceSpecApplier implements SpecApplier<ResourceSpec> {
             List<ResourceSpec> envDesiredResources = entry.getValue();
 
             Environment environment = Environment.findByNameRequired(entry.getKey());
-            reconcile(environment, envDesiredResources, context, jsonMapper);
+            reconcile(environment, envDesiredResources, jsonMapper);
         }
     }
 
     private void reconcile(
             Environment environment,
             List<ResourceSpec> envDesiredResources,
-            ApplyContext context,
             ObjectMapper jsonMapper) {
 
         HashMap<String, InfrastructureResource> resourcesByEnv = resolveResourceByEnv(environment);
+        ApplyContext ctx = JwtServerInterceptor.APPLY_CONTEXT_KEY.get();
+        User user = User.findByRequired(ctx.userId());
 
         for (ResourceSpec desired : envDesiredResources) {
             InfrastructureResource existing = resourcesByEnv.remove(desired.name());
@@ -66,8 +69,8 @@ public class ResourceSpecApplier implements SpecApplier<ResourceSpec> {
             if (existing == null) {
                 // CREATE:
                 InfrastructureResource created = desired.toEntity(environment, jsonMapper);
-                var task = new ProvisioningTask(created, context.userEntity(), TaskActionEnum.CREATE);
-                context.apply(created, ApplyAction.CREATED, task);
+                var task = new ProvisioningTask(created, user, TaskAction.CREATE);
+                ctx.apply(created, ApplyAction.CREATED, task);
             } else {
                 // UPDATE:
                 String newConfigJson = desired.serializeConfiguration(jsonMapper);
@@ -76,8 +79,8 @@ public class ResourceSpecApplier implements SpecApplier<ResourceSpec> {
                     existing.configurationJson = newConfigJson;
                     existing.status = ResourceStatusEnum.PENDING;
                     existing.persistAndFlush();
-                    var task = new ProvisioningTask(existing, context.userEntity(), TaskActionEnum.UPDATE);
-                    context.apply(existing, ApplyAction.UPDATED, task);
+                    var task = new ProvisioningTask(existing, user, TaskAction.UPDATE);
+                    ctx.apply(existing, ApplyAction.UPDATED, task);
                 }
             }
         }
@@ -87,8 +90,8 @@ public class ResourceSpecApplier implements SpecApplier<ResourceSpec> {
             if (orphan.status != ResourceStatusEnum.DELETING) {
                 orphan.status = ResourceStatusEnum.DELETING;
                 orphan.persistAndFlush();
-                var task = new ProvisioningTask(orphan, context.userEntity(), TaskActionEnum.DESTROY);
-                context.apply(orphan, ApplyAction.DELETING, task);
+                var task = new ProvisioningTask(orphan, user, TaskAction.DESTROY);
+                ctx.apply(orphan, ApplyAction.DELETING, task);
             }
         }
     }
@@ -106,7 +109,7 @@ public class ResourceSpecApplier implements SpecApplier<ResourceSpec> {
 
     private boolean hasResourceChanged(
             InfrastructureResource existing,
-            ResourceTypeEnum newType,
+            ResourceType newType,
             String newConfigJson,
             ObjectMapper jsonMapper
     ) {

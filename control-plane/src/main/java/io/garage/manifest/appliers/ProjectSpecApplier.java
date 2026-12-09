@@ -1,9 +1,10 @@
 package io.garage.manifest.appliers;
 
+import io.garage.auth.JwtServerInterceptor;
+import io.garage.auth.User;
 import io.garage.catalog.entity.Project;
 import io.garage.catalog.entity.Template;
-import io.garage.manifest.dispatcher.ApplyContext;
-import io.garage.manifest.dispatcher.SpecApplier;
+import io.garage.auth.ApplyContext;
 import io.garage.manifest.model.ProjectSpec;
 import jakarta.enterprise.context.ApplicationScoped;
 import org.slf4j.Logger;
@@ -22,19 +23,22 @@ public class ProjectSpecApplier implements SpecApplier<ProjectSpec> {
     }
 
     @Override
-    public void apply(List<ProjectSpec> specs, ApplyContext context) {
-        specs.forEach(s -> execute(s, context));
+    public void apply(List<ProjectSpec> specs) {
+
+        specs.forEach(this::execute);
     }
 
-    private void execute(ProjectSpec spec, ApplyContext context) {
+    private void execute(ProjectSpec spec) {
         Project existing = Project.findByName(spec.name());
         Template template = Template.findByName(spec.template());
+        ApplyContext ctx = JwtServerInterceptor.APPLY_CONTEXT_KEY.get();
+        User user = User.findByRequired(ctx.userId());
 
         if (existing == null) {
-            Project entity = spec.toEntity(template, context.userEntity());
-            log.info("new project {} created by {}", entity.name, context.userEntity().username);
+            Project entity = spec.toEntity(template, user);
+            log.info("new project {} created by {}", entity.name, user.username);
         } else if (existChanges(existing, spec)) {
-            spec.updateEntity(existing, template, context.userEntity());
+            spec.updateEntity(existing, template, user);
         }
     }
 

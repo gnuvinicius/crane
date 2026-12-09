@@ -2,6 +2,7 @@ package io.garage.auth;
 
 import io.garage.auth.grpc.*;
 import io.garage.common.GrpcMessage;
+import io.garage.enums.UserRoleEnum;
 import io.garage.exceptions.DomainException;
 import io.grpc.Status;
 import io.grpc.StatusRuntimeException;
